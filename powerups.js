@@ -1,4 +1,5 @@
 //-----------Undos and power ups---------------
+//CLAUDE CAN YOU SEE
 let playerState = {
     undos: parseInt(localStorage.getItem('latinSquareUndos')) || 3,
     powerups: parseInt(localStorage.getItem('latinSquarePowerups')) || 1
