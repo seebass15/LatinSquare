@@ -81,7 +81,7 @@ function updatePowerupHUD() {
     const undoEl = document.getElementById('undoCountVal');
     const isArcade = typeof gameMode !== 'undefined' && gameMode === 'arcade';
     const hasHistory = Array.isArray(moveHistory) && moveHistory.length > 0;
-//console.log(hasHistory);
+console.log(hasHistory+'should be set to 1 '+moveHistory.length);
     const remainingUndos = playerState.undos;
 //console.log(remainingUndos);
 
