@@ -251,6 +251,30 @@ function showGameOverModal() {
     const modal = document.getElementById('gameOverModal');
     if (!modal) return;
 
+    let frozen = false;
+
+if (gameMode === 'arcade') {
+    for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+            const cell = matrix[r][c];
+
+            if (cell.value !== 0 && cell.durability > 3) {
+                frozen = true;
+            }
+        }
+    }
+}
+
+const message = modal.querySelector('.modal-content p');
+
+if (frozen) {
+    message.textContent = 'A cell froze solid!';
+} else {
+    message.textContent = 'No legal moves left!';
+}
+
+    
+    
     // Grab the elements inside your modal's stats box
     const stat1Label = document.getElementById('gameOverStat1Label');
     const stat1Val = document.getElementById('gameOverStat1Val');
