@@ -263,6 +263,7 @@ function clearChecker(coln,rown){
             
         for(r=0;r<matrix[0].length;r++){
             matrix[r][coln].durability -=1;
+            matrix[r][coln].turnsAlive = 0;
             if(matrix[r][coln].durability<=0){
                 matrix[r][coln]= { value: 0, durability: 1,turnsAlive:0 };
             }
@@ -276,6 +277,7 @@ function clearChecker(coln,rown){
         for (let c = 0; c < matrix[rown].length; c++) {
             // Reduce durability for this cell
             matrix[rown][c].durability -= 1;
+            matrix[rown][c].turnsAlive = 0;
             
             // If durability hits 0 or below, clear the cell back to 0
             if (matrix[rown][c].durability <= 0) {
@@ -315,7 +317,7 @@ if (!Array.isArray(availNum)) {
 }
 
     if (gameMode === 'arcade' &&
-        matrix.some(row => row.some(cell => cell.value !== 0 && cell.durability >= 3))) {
+        matrix.some(row => row.some(cell => cell.value !== 0 && cell.durability > 3))) {
         return true;
     }
     
