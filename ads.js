@@ -1,5 +1,5 @@
 // ads.js - Monetization & Rewarded Ad Handling
-const UNDOS_PER_AD = 1;
+const UNDOS_PER_AD = 3;
 
 // Test provider: uses the popup in latinSquare.html
 const simulatedAds = {
