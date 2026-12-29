@@ -66,6 +66,10 @@ function undoMove() {
         savePlayerState(); // Updates localStorage and HUD counters
     }
 
+    if (gameMode === 'classic') {
+        turnCounter++;
+        updateHUD();
+    }
     // Re-render the UI elements to reflect the rollback
     renderGrid();
     renderCandidates();
