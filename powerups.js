@@ -1,8 +1,8 @@
 //-----------Undos and power ups---------------
 //CLAUDE CAN YOU SEE
 let playerState = {
-    undos: Number(localStorage.getItem('latinSquareUndos')) ?? 3,
-    powerups: Number(localStorage.getItem('latinSquarePowerups')) ?? 1
+    undos: Number(localStorage.getItem('latinSquareUndos') ?? 3),
+    powerups: Number(localStorage.getItem('latinSquarePowerups') ?? 1)
 };
 
 // Save inventory changes to localStorage and update HUD if present
