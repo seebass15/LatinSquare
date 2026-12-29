@@ -5,12 +5,7 @@ let playerState = {
     powerups: Number(localStorage.getItem('latinSquarePowerups') ?? 1)
 };
 
-// TEMPORARY: remove before release
-const testUndos = new URLSearchParams(window.location.search).get('undos');
-if (testUndos !== null) {
-    playerState.undos = Number(testUndos);
 
-}
 // Save inventory changes to localStorage and update HUD if present
 function savePlayerState() {
     localStorage.setItem('latinSquareUndos', playerState.undos);
