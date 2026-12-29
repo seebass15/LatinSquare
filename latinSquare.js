@@ -119,13 +119,13 @@ function UserInput(inputChoice,availNum){
     let cellCord = yPos+'-'+xPos;
     let moveSucess = false;
 
-let isAvailable;
-
-if (gameMode === 'classic') {
-    isAvailable = true;
-} else {
-    isAvailable = availNum.includes(myInput);
-}
+    let isAvailable;
+    
+    if (gameMode === 'classic') {
+        isAvailable = true;
+    } else {
+        isAvailable = availNum.includes(myInput);
+    }
 
     if(isAvailable){
         //get all legal moves
@@ -171,7 +171,6 @@ if(gameMode=='arcade'){
     if(moveSucess){
         turnCounter++;
 
-        matrixTracker();
 if(gameMode=='arcade'){
         console.log('turns '+turnCounter);
 
@@ -208,6 +207,7 @@ if(gameMode=='arcade'){
     }
 }
 //console.log('made it to checker')
+        matrixTracker();
         if(checkGameOver(get_legal_moves(matrix),availNum)){//check if nums or num
             if(typeof showGameOverModal == 'function'){showGameOverModal()}
         }
