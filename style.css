@@ -150,18 +150,6 @@ body {
 }
 
 
-
-
-//-----UI BUTTON-----
-/*.tray-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    width: 100%;
-    margin-bottom: 20px;
-}*/
-
 .undo-btn {
     position: relative;
     flex-shrink: 0;
