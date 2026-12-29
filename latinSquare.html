@@ -66,7 +66,7 @@
         /* FIXED GRID SIZING (Prevents resizing bugs) */
         .grid-board {
             display: grid;
-            gap: 12px;
+            gap: clamp(6px, 2vw, 12px);
             width: 100%;
             aspect-ratio: 1;
             margin-bottom: 25px;
@@ -128,14 +128,21 @@
         .candidates-tray {
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 15px;
             width: 100%;
             margin-bottom: 20px;
         }
 
         .candidate-btn {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 60px;
+            aspect-ratio: 1;
+            padding: 0;      
             width: 60px;
-            height: 60px;
+            height: auto;
             border-radius: 50%;
             border: 2px solid var(--primary-color);
             background-color: #ffffff;
