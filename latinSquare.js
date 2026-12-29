@@ -313,6 +313,12 @@ if (!Array.isArray(availNum)) {
     console.error("checkGameOver error: availNum is not an array!", availNum);
     return false;
 }
+
+    if (gameMode === 'arcade' &&
+        matrix.some(row => row.some(cell => cell.value !== 0 && cell.durability >= 3))) {
+        return true;
+    }
+    
     let hasEmptyCells = false;
     let canPlayAnyCandidate = false;
 
