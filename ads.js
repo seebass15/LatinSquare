@@ -1,17 +1,32 @@
 // ads.js - Monetization & Rewarded Ad Handling
+const UNDOS_PER_AD = 1;
+
+// Test provider: uses the popup in latinSquare.html
+const simulatedAds = {
+    showRewardedAd: function () {
+        document.getElementById('adModal').style.display = 'flex';
+    }
+};
+
+// To change ad platforms, point this at a different provider
+let adProvider = simulatedAds;
 
 function showAdModal() {
-    const modal = document.getElementById('adModal');
-    if (modal) modal.style.display = 'flex';
+    adProvider.showRewardedAd();
 }
 
 function closeAdModal() {
-    const modal = document.getElementById('adModal');
-    if (modal) modal.style.display = 'none';
+    document.getElementById('adModal').style.display = 'none';
 }
 
+// A real provider calls this when the ad is fully watched
+function grantAdReward() {
+    playerState.undos += UNDOS_PER_AD;
+    savePlayerState();
+}
+
+// Used by the test popup's Claim button
 function completeAdReward() {
-    console.log("🎁 Ad watched successfully! Reward granted.");
-    // TODO: Hook this up to grant an undo or power-up charge later
     closeAdModal();
+    grantAdReward();
 }
