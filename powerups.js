@@ -54,10 +54,10 @@ function undoMove() {
 //console.log('MOVE HISTORY ' + moveHistory[0].matrix[0][0].value);
 //console.log('Global Matrix before undo '+ matrix[0][0].value);
     // Restore matrix and tray variables
-    matrix = previousState.matrix;
+    matrix = previousState.matrix.map(row => row.map(cell => ({ ...cell })));//supposed to fix a simple copy for undo error
 
     if(gameMode == 'arcade' && previousState.availNum){
-        availNum = previousState.availNum;
+        availNum = [...previousState.availNum];//supposed to fix a simple copy for undo error
     }
     
     // Deduct undo charge and update storage if in Arcade mode
@@ -80,7 +80,7 @@ function updatePowerupHUD() {
     const undoBtn = document.getElementById('undoBtn');
     const undoEl = document.getElementById('undoCountVal');
     const isArcade = typeof gameMode !== 'undefined' && gameMode === 'arcade';
-    const hasHistory = Array.isArray(moveHistory) && moveHistory.length > 0;
+    const hasHistory = Array.isArray(moveHistory) && moveHistory.length > 1;
 console.log(hasHistory+'should be set to 1 '+moveHistory.length);
     const remainingUndos = playerState.undos;
 //console.log(remainingUndos);
