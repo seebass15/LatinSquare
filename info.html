@@ -10,27 +10,32 @@
 <body class="info-body">
     <div class="info-container">
         <h1>📖 How to Play Latin Square</h1>
-        
+
         <section class="rule-section">
             <h2>The Core Rule</h2>
-            <p>A <strong>Latin Square</strong> is an n × n grid filled with numbers, such that each number appears exactly once in each row and exactly once in each column.</p>
+            <p>Fill the grid so that no number repeats in any <strong>row</strong> or <strong>column</strong>. Pick a number below the grid, then tap an empty cell. Moves that would repeat a number are not allowed.</p>
         </section>
 
         <section class="rule-section">
             <h2>🎮 Arcade Mode (Survival)</h2>
             <ul>
-                <li><strong>Dynamic Tray:</strong> Numbers appear in a rotating candidate batch. Placed numbers are spent from your tray until the batch refreshes.</li>
-                <li><strong>Cell Aging:</strong> Every turn, cells age and harden. Watch out for locking blocks!</li>
-                <li><strong>Survival Goal:</strong> Keep clearing rows and columns to stay alive and rack up high scores.</li>
+                <li><strong>Number tray:</strong> Each number can be used once. When all are used, a new batch appears.</li>
+                <li><strong>Clearing:</strong> Fill a row or column to remove one layer from each of its cells. Cells without ice are cleared.</li>
+                <li><strong>Scoring:</strong> Each cleared line is worth 10 points times your streak. A move that clears nothing resets the streak.</li>
+                <li><strong>Ice:</strong> As the game goes on, cells harden, and they do it faster the longer you survive. ❄️ means frosted. 🧊 means one more layer will end the game.</li>
+                <li><strong>Game over:</strong> The game ends if a cell freezes solid or none of your numbers can be placed.</li>
+                <li><strong>Undo:</strong> Undos are limited. When you run out, you can watch an ad to earn more.</li>
             </ul>
         </section>
 
         <section class="rule-section">
             <h2>🧩 Classic Mode (Puzzle Solver)</h2>
             <ul>
-                <li><strong>Guaranteed Solvable:</strong> Every puzzle starts with randomized pre-filled clues and is mathematically guaranteed to have a solution.</li>
-                <li><strong>Permanent Toolbar:</strong> Candidates act as a permanent toolbar—select and stamp numbers as many times as you need.</li>
-                <li><strong>Logic Goal:</strong> Fill out the entire grid completely without breaking row and column uniqueness!</li>
+                <li><strong>Goal:</strong> Fill the whole grid. Every puzzle starts with clues and has at least one solution.</li>
+                <li><strong>Numbers:</strong> Use each number as many times as the rules allow.</li>
+                <li><strong>Dead ends:</strong> A move can be legal and still block the puzzle. The game ends if no number fits any empty cell.</li>
+                <li><strong>Undo:</strong> Undos are unlimited, but each one adds a turn.</li>
+                <li><strong>Best score:</strong> Solve the puzzle in as few turns as you can.</li>
             </ul>
         </section>
 
