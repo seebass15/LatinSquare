@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">latinsquare</string>
+    <string name="title_activity_main">latinsquare</string>
+    <string name="package_name">com.quinnthings.latinsquare</string>
+    <string name="custom_url_scheme">com.quinnthings.latinsquare</string>
+</resources>
