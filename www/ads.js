@@ -1,32 +1,54 @@
 // ads.js - Monetization & Rewarded Ad Handling
 const UNDOS_PER_AD = 3;
+const TEST_REWARDED_ID = 'ca-app-pub-3940256099942544/5224354917'; // Google's test ad
 
-// Test provider: uses the popup in latinSquare.html
-const simulatedAds = {
-    showRewardedAd: function () {
-        document.getElementById('adModal').style.display = 'flex';
-    }
-};
-
-// To change ad platforms, point this at a different provider
-let adProvider = simulatedAds;
+let adBusy = false;
+let adsReady = false;
 
 function showAdModal() {
-    adProvider.showRewardedAd();
+    document.getElementById('adModal').style.display = 'flex';
 }
 
 function closeAdModal() {
     document.getElementById('adModal').style.display = 'none';
 }
 
-// A real provider calls this when the ad is fully watched
 function grantAdReward() {
     playerState.undos += UNDOS_PER_AD;
     savePlayerState();
 }
 
-// Used by the test popup's Claim button
+// Runs when the player taps "Watch Ad"
 function completeAdReward() {
     closeAdModal();
-    grantAdReward();
+
+    if (window.Capacitor && window.Capacitor.getPlatform() === 'android') {
+        showRewardedVideo();
+    } else {
+        grantAdReward(); // web test version has no real ad
+    }
+}
+
+async function showRewardedVideo() {
+    if (adBusy) return;
+    adBusy = true;
+
+    const AdMob = window.Capacitor.Plugins.AdMob;
+
+    try {
+        if (!adsReady) {
+            await AdMob.initialize();
+            await AdMob.addListener('onRewardedVideoAdReward', grantAdReward);
+            await AdMob.addListener('onRewardedVideoAdDismissed', function () { adBusy = false; });
+            await AdMob.addListener('onRewardedVideoAdFailedToShow', function () { adBusy = false; });
+            adsReady = true;
+        }
+
+        await AdMob.prepareRewardVideoAd({ adId: TEST_REWARDED_ID });
+        await AdMob.showRewardVideoAd();
+    } catch (error) {
+        console.log('Rewarded ad failed', error);
+        adBusy = false;
+        alert('No ad is available right now. Please try again.');
+    }
 }
