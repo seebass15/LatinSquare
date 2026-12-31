@@ -40,6 +40,7 @@ async function showRewardedVideo() {
             await AdMob.addListener('onRewardedVideoAdReward', grantAdReward);
             await AdMob.addListener('onRewardedVideoAdDismissed', function () { adBusy = false; });
             await AdMob.addListener('onRewardedVideoAdFailedToShow', function () { adBusy = false; });
+            await AdMob.addListener('onRewardedVideoAdShowed', closeAdModal);
             adsReady = true;
         }
 
