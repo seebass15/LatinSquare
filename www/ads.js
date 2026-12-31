@@ -20,11 +20,10 @@ function grantAdReward() {
 
 // Runs when the player taps "Watch Ad"
 function completeAdReward() {
-    closeAdModal();
-
     if (window.Capacitor && window.Capacitor.getPlatform() === 'android') {
         showRewardedVideo();
     } else {
+        closeAdModal();
         grantAdReward(); // web test version has no real ad
     }
 }
