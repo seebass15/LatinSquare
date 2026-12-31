@@ -49,6 +49,6 @@ async function showRewardedVideo() {
     } catch (error) {
         console.log('Rewarded ad failed', error);
         adBusy = false;
-        alert('No ad is available right now. Please try again.');
+        alert('Ad error: ' + (error.message || JSON.stringify(error)));
     }
 }
